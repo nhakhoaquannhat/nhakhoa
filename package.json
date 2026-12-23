@@ -1,7 +1,7 @@
 {
-  "name": "vite-react-app",
+  "name": "theodoidata-q1-q3",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,9 +14,6 @@
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

@@ -148,8 +148,8 @@ begin
   execute 'set local role authenticated';
   begin
     perform public.delete_my_page_lead(lead2);
-    r := r || jsonb_build_object('t','T5 Page xóa Data mình nhập','ok',true);
-  exception when others then r := r || jsonb_build_object('t','T5 Page xóa Data mình nhập','ok',null,'err',sqlerrm); end;
+    r := r || jsonb_build_object('t','T5 Page xóa Data mình nhập (trong 60 phút)','ok',true);
+  exception when others then r := r || jsonb_build_object('t','T5 Page xóa Data mình nhập (trong 60 phút)','ok',false,'err',sqlerrm); end;
   execute 'reset role';
   r := r || jsonb_build_object('t','T5 Data đã xóa + có audit','ok', not exists(select 1 from public.leads where id=lead2),
         'deletion_audit',(select count(*) from public.lead_deletion_audit));
