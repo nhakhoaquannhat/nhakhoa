@@ -1,0 +1,1677 @@
+/*
+ * THEODOIDATA Design System V1 — PC foundation.
+ * Visual standardization only. No business layout or mobile rules live here.
+ */
+:root {
+  --td-font: Inter, sans-serif;
+  --td-font-size-body: 14px;
+  --td-line-body: 20px;
+  --td-font-size-title: 24px;
+  --td-line-title: 32px;
+  --td-font-size-modal-title: 18px;
+  --td-line-modal-title: 28px;
+  --td-font-size-meta: 12px;
+  --td-line-meta: 16px;
+
+  /* Global semantic Color System — Single Source of Truth. */
+  --td-color-primary: #0070F4;
+  --td-color-primary-hover: #0064DB;
+  --td-color-primary-active: #005AC4;
+  --td-color-primary-soft: #E6F1FE;
+  --td-color-primary-soft-hover: #DCEEFF;
+  --td-color-selected: #EAF4FF;
+  --td-color-primary-focus: color-mix(in srgb, var(--td-color-primary) 18%, transparent);
+
+  --td-color-text-primary: #15171A;
+  --td-color-text-secondary: #4F5965;
+  --td-color-text-muted: #7A8592;
+  --td-color-text-disabled: #98A1AB;
+
+  --td-color-background-page: #F7F8F9;
+  --td-color-background-surface: #FFFFFF;
+  --td-color-background-secondary: #F0F1F3;
+  --td-color-background-hover: #F3F5F7;
+  --td-color-background-disabled: #F0F1F3;
+
+  --td-color-border-default: #D1D5DA;
+  --td-color-border-subtle: #E6E9ED;
+  --td-color-border-hover: #B9C0C8;
+
+  /* Compatibility aliases: existing shared primitives consume the same authority. */
+  --td-primary: var(--td-color-primary);
+  --td-primary-hover: var(--td-color-primary-hover);
+  --td-primary-soft: var(--td-color-primary-soft);
+  --td-text: var(--td-color-text-primary);
+  --td-text-secondary: var(--td-color-text-secondary);
+  --td-text-muted: var(--td-color-text-muted);
+  --td-bg: var(--td-color-background-page);
+  --td-surface: var(--td-color-background-surface);
+  --td-surface-secondary: var(--td-color-background-secondary);
+  --td-border: var(--td-color-border-default);
+  --td-border-subtle: var(--td-color-border-subtle);
+  --td-success: #16804b;
+  --td-success-soft: #e8f7ef;
+  --td-warning: #a86500;
+  --td-warning-soft: #fff3df;
+  --td-danger: #c83b46;
+  --td-danger-soft: #fdebed;
+  --td-info: #1769c2;
+  --td-info-soft: #eaf4ff;
+
+  /* Checkpoint 3: Global spacing authority. Base scale = 4 / 6 / 8 / 12 / 16 / 24. */
+  --td-space-1: 4px;
+  --td-space-1-5: 6px;
+  --td-space-2: 8px;
+  --td-space-3: 12px;
+  --td-space-4: 16px;
+  --td-space-6: 24px;
+
+  --td-spacing-page: var(--td-space-3);
+  --td-spacing-section: var(--td-space-4);
+  --td-spacing-card: var(--td-space-3);
+  --td-spacing-field: var(--td-space-2);
+  --td-spacing-inline: var(--td-space-2);
+  --td-spacing-toolbar: var(--td-space-3);
+  --td-spacing-icon-text: var(--td-space-1-5);
+  --td-spacing-table: var(--td-space-3);
+  --td-spacing-modal: var(--td-space-4);
+
+  /* Legacy spacing aliases retained only for compatibility; no new component should use them. */
+  --td-space-5: 20px;
+  --td-space-8: 32px;
+
+  /* Global semantic radius authority. */
+  --td-radius-control: 10px;
+  --td-radius-container: 12px;
+  --td-radius-modal: 16px;
+  --td-radius-small: 4px;
+  --td-radius-pill: 999px;
+
+  /* Compatibility aliases point to semantic radius tokens. */
+  --td-radius-sm: var(--td-radius-small);
+  --td-radius-md: var(--td-radius-control);
+  --td-radius-lg: var(--td-radius-container);
+  --td-radius-xl: var(--td-radius-modal);
+
+  /* Global surface/elevation authority. Surface colors come from Checkpoint 2. */
+  --td-surface-page: var(--td-color-background-page);
+  --td-surface-base: var(--td-color-background-surface);
+  --td-surface-secondary: var(--td-color-background-secondary);
+  --td-surface-border: var(--td-color-border-subtle);
+  --td-surface-border-strong: var(--td-color-border-default);
+
+  --td-elevation-flat: none;
+  --td-elevation-raised: 0 2px 8px rgba(21, 23, 26, .08);
+  --td-elevation-popover: 0 10px 28px rgba(21, 23, 26, .14);
+  --td-elevation-modal: 0 18px 48px rgba(21, 23, 26, .20);
+
+  /* Compatibility aliases point to semantic elevation tokens. */
+  --td-shadow-1: var(--td-elevation-raised);
+  --td-shadow-2: var(--td-elevation-popover);
+  --td-shadow-3: var(--td-elevation-modal);
+
+  /* Checkpoint 4: Global Control System contract. */
+  --td-control-height: 32px;
+  --td-control-padding-x: var(--td-space-3);
+  --td-control-font-size: 14px;
+  --td-control-line-height: 20px;
+  --td-control-font-weight: 400;
+  --td-control-action-weight: 600;
+  --td-control-icon-gap: var(--td-spacing-icon-text);
+  --td-control-border-width: 1px;
+  --td-control-radius: var(--td-radius-control);
+  --td-control-focus-ring: 0 0 0 2px var(--td-color-primary-focus);
+  --td-control-disabled-opacity: .55;
+  --td-icon-size: 16px;
+
+  /* Shared semantic size variants. Standard application geometry remains 32px. */
+  --td-control-large-height: 40px;
+  --td-control-large-padding-y: 9px;
+  --td-button-xl-height: 48px;
+  --td-button-xl-padding-y: 11px;
+  --td-button-xl-padding-x: 20px;
+  --td-button-xl-font-size: 16px;
+  --td-button-xl-line-height: 24px;
+  --td-button-secondary-bg: var(--td-color-background-surface);
+  --td-button-secondary-hover: var(--td-color-background-hover);
+  --td-button-soft-bg: var(--td-color-primary-soft);
+  --td-button-soft-hover: var(--td-color-primary-soft-hover);
+  --td-button-ghost-hover: var(--td-color-background-hover);
+
+  /* Checkpoint 5: shared Navigation / Tab / Filter visual contracts. */
+  --td-nav-icon-size: var(--td-icon-size);
+  --td-nav-font-size: 14px;
+  --td-nav-line-height: 20px;
+  --td-nav-font-weight: 600;
+  --td-nav-padding-y: 17px;
+  --td-nav-padding-x: 12px;
+  --td-nav-radius: var(--td-radius-control);
+  --td-nav-text: #FFFFFF;
+  --td-nav-hover-bg: rgba(255,255,255,.10);
+  --td-nav-active-bg: rgba(255,255,255,.18);
+  --td-nav-active: #FFFFFF;
+  --td-nav-focus-ring: var(--td-control-focus-ring);
+
+  --td-tab-font-size: 14px;
+  --td-tab-line-height: 20px;
+  --td-tab-font-weight: 500;
+  --td-tab-padding-x: var(--td-space-2);
+  --td-tab-padding-y: 10px;
+  --td-tab-active: var(--td-color-primary);
+  --td-tab-underline: 3px;
+
+  --td-filter-gap: var(--td-spacing-toolbar);
+  --td-filter-control-gap: var(--td-spacing-inline);
+  --td-filter-label-gap: var(--td-space-1);
+  --td-filter-surface: var(--td-color-background-secondary);
+  --td-filter-border: var(--td-color-border-default);
+
+  /* Checkpoint 6: Global DataTable + Pagination semantic contract. */
+  --td-table-font-size: 14px;
+  --td-table-line-height: 20px;
+  --td-table-cell-padding-y: 11px;
+  --td-table-cell-padding-x: 12px;
+  --td-table-compact-padding-y: 7px;
+  --td-table-compact-padding-x: 6px;
+  --td-table-radius: var(--td-radius-container);
+  --td-table-border: var(--td-color-border-subtle);
+  --td-table-surface: var(--td-color-background-surface);
+  --td-table-header-surface: var(--td-color-background-secondary);
+  --td-table-hover-surface: var(--td-color-background-hover);
+  --td-table-selected-surface: var(--td-color-primary-soft);
+  --td-table-disabled-opacity: var(--td-control-disabled-opacity);
+
+  --td-pagination-font-size: 12px;
+  --td-pagination-line-height: 16px;
+  --td-pagination-font-weight: 400;
+  --td-pagination-control-gap: var(--td-space-1);
+  --td-pagination-group-gap: var(--td-space-2);
+  --td-pagination-section-gap: var(--td-space-6);
+  --td-pagination-page-input-width: 60px;
+
+  /* Legacy geometry aliases remain until controlled migration. */
+  --td-table-row-height: 42px;
+  --td-table-head-height: 36px;
+
+  /* Checkpoint 7: Global Overlay + Modal semantic contract. */
+  --td-overlay-backdrop: rgba(21, 23, 26, .42);
+  --td-overlay-surface: var(--td-surface-base);
+  --td-overlay-border: var(--td-surface-border);
+  --td-overlay-radius: var(--td-radius-modal);
+  --td-overlay-elevation: var(--td-elevation-modal);
+  --td-overlay-padding-header-y: var(--td-space-3);
+  --td-overlay-padding-header-x: var(--td-space-4);
+  --td-overlay-padding-body: var(--td-spacing-modal);
+  --td-overlay-padding-footer-y: var(--td-space-3);
+  --td-overlay-padding-footer-x: var(--td-space-4);
+  --td-overlay-title-size: var(--td-font-size-modal-title);
+  --td-overlay-title-line: var(--td-line-modal-title);
+  --td-overlay-title-weight: 600;
+
+  --td-modal-width-sm: 480px;
+  --td-modal-width-default: 600px;
+  --td-modal-width-md: 680px;
+  --td-modal-width-lg: 800px;
+  --td-modal-width-xl: 980px;
+  --td-modal-width-2xl: 1200px;
+
+  --td-popover-surface: var(--td-surface-base);
+  --td-popover-border: var(--td-surface-border-strong);
+  --td-popover-radius: var(--td-control-radius);
+  --td-popover-elevation: var(--td-elevation-popover);
+  --td-popover-item-hover: var(--td-color-background-hover);
+  --td-popover-item-selected: var(--td-color-primary-soft);
+
+  /* Semantic layer scale. Existing legacy z-index remains until behavior-safe migration. */
+  --td-layer-page: 0;
+  --td-layer-sticky: 100;
+  --td-layer-dropdown: 1000;
+  --td-layer-popover: 1100;
+  --td-layer-modal-backdrop: 2000;
+  --td-layer-modal: 2010;
+  --td-layer-nested-overlay: 2100;
+  --td-layer-tooltip: 2200;
+}
+
+@media (min-width: 768px) {
+  html, body, button, input, select, textarea, table {
+    font-family: var(--td-font) !important;
+  }
+
+  body {
+    color: var(--td-text);
+    background: var(--td-bg);
+    font-size: var(--td-font-size-body);
+    line-height: var(--td-line-body);
+  }
+
+  .main {
+    background: var(--td-bg);
+  }
+
+  .main > h1,
+  .main > header > h1 {
+    color: var(--td-text);
+    font-size: var(--td-font-size-title);
+    line-height: var(--td-line-title);
+    font-weight: 700;
+  }
+
+  .muted,
+  small {
+    color: var(--td-text-muted);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--td-primary) 35%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+
+/* Checkpoint B — shared PC controls. Existing business classes consume the same primitive contract. */
+@media (min-width: 768px) {
+  :where(.primary, .secondary-action, .danger, .topbar-quick-action),
+  :where(button.primary, button.secondary-action, button.danger) {
+    min-height: var(--td-control-height);
+    height: var(--td-control-height);
+    padding: 0 var(--td-control-padding-x);
+    border-radius: var(--td-control-radius);
+    font: var(--td-control-action-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font);
+  }
+
+  .primary {
+    border: 1px solid var(--td-primary);
+    background: var(--td-primary);
+    color: #fff;
+  }
+
+  .primary:hover:not(:disabled) {
+    border-color: var(--td-primary-hover);
+    background: var(--td-primary-hover);
+  }
+
+  .secondary-action {
+    border: 1px solid var(--td-border);
+    background: var(--td-surface);
+    color: var(--td-text);
+  }
+
+  .secondary-action:hover:not(:disabled) {
+    border-color: var(--td-color-border-hover);
+    background: var(--td-surface-secondary);
+  }
+
+  .danger {
+    border: 1px solid var(--td-danger);
+    background: var(--td-danger);
+    color: #fff;
+  }
+
+  :where(input:not([type='checkbox']):not([type='radio']), select) {
+    min-height: var(--td-control-height);
+    border-color: var(--td-border);
+    border-radius: var(--td-control-radius);
+    color: var(--td-text);
+    background-color: var(--td-surface);
+    font: var(--td-control-font-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font);
+  }
+
+  :where(input:not([type='checkbox']):not([type='radio']), select):focus {
+    border-color: var(--td-primary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--td-primary) 12%, transparent);
+    outline: 0;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--td-color-text-disabled);
+    font-weight: 400;
+  }
+
+  :where(.sales-profile-tabs, .live-data-tabs, .live-quick-tabs) button {
+    font: 500 14px/20px var(--td-font);
+  }
+
+  :where(.sales-profile-tabs, .live-data-tabs) button.active {
+    color: var(--td-primary);
+    border-bottom-color: var(--td-primary);
+  }
+
+  :where(.status-chip, .live-status, .live-customer-status, .sales-priority-outcome) {
+    border-radius: var(--td-radius-pill);
+    font: 500 12px/16px var(--td-font);
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+    opacity: var(--td-control-disabled-opacity);
+  }
+}
+
+
+/* Checkpoint C — shared PC data UI. */
+@media (min-width: 768px) {
+  :where(.reconcile-table-wrap, .table-wrap, .live-report-table, .live-session-table-wrap, .live-data-list-table) {
+    border-color: var(--td-border-subtle);
+    border-radius: var(--td-lg, var(--td-radius-lg));
+    background: var(--td-surface);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  :where(.reconcile-table, .table-wrap table, .live-report-table table, .live-session-table, .live-data-list-table table) {
+    color: var(--td-text);
+    font: var(--td-control-font-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font);
+  }
+
+  :where(.reconcile-table, .table-wrap table, .live-report-table table, .live-session-table, .live-data-list-table table) th {
+    min-height: var(--td-table-head-height);
+    padding: 7px 12px;
+    border-color: var(--td-border-subtle);
+    background: var(--td-surface-secondary);
+    color: var(--td-text);
+    font: 600 12px/16px var(--td-font);
+  }
+
+  :where(.reconcile-table, .table-wrap table, .live-report-table table, .live-session-table, .live-data-list-table table) td {
+    min-height: var(--td-table-row-height);
+    padding: 10px 12px;
+    border-color: var(--td-border-subtle);
+    background: var(--td-surface);
+    color: var(--td-text);
+  }
+
+  :where(.reconcile-table, .table-wrap table, .live-report-table table, .live-session-table, .live-data-list-table table) tbody tr:hover td {
+    background: var(--td-color-background-hover);
+  }
+
+  :where(.table-pagination, .live-pagination, .live-report-pager, .work-order-pagination, .manager-compliance-pagination, .live-data-list-pagination) {
+    gap: 8px;
+    color: var(--td-text-secondary);
+    font: 400 12px/16px var(--td-font);
+  }
+
+  :where(.table-pagination, .live-pagination, .live-report-pager, .work-order-pagination, .manager-compliance-pagination, .live-data-list-pagination) button {
+    min-width: 28px;
+    height: 28px;
+    border: 1px solid var(--td-border);
+    border-radius: var(--td-control-radius);
+    background: var(--td-surface);
+    color: var(--td-text-secondary);
+  }
+
+  :where(.table-pagination, .live-pagination, .live-report-pager, .work-order-pagination, .manager-compliance-pagination, .live-data-list-pagination) button:hover:not(:disabled) {
+    border-color: var(--td-primary);
+    color: var(--td-primary);
+    background: var(--td-primary-soft);
+  }
+
+  :where(.desktop-reference-time-filter, .live-report-filters, .live-session-filter, .management-filter, .live-data-list-filter) {
+    border-color: var(--td-border-subtle);
+    background: var(--td-surface);
+  }
+
+  input[type='date'],
+  input[type='time'] {
+    color: var(--td-text);
+  }
+
+  :where(.employee-date-popover, .sales-datetime-popover) {
+    border-color: var(--td-border);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface);
+    box-shadow: var(--td-elevation-popover);
+  }
+}
+
+/* Checkpoint D — shared PC containers and overlays. */
+@media (min-width: 768px) {
+  :where(.panel, .card, .live-report-card, .sales-profile-card, .shared-catalog-card) {
+    border-color: var(--td-border-subtle);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  :where(.modal-backdrop, .guide-backdrop) {
+    background: rgba(21, 23, 26, .42);
+  }
+
+  :where(.global-order-modal, .guide-modal, .sales-appointment-modal-v2, .live-report-edit, .live-lead-modal, .live-room-popup, .live-ads-order-popup) {
+    border-radius: var(--td-radius-modal);
+    background: var(--td-surface);
+    box-shadow: var(--td-elevation-modal);
+  }
+
+  :where(.global-order-modal, .guide-modal, .sales-appointment-modal-v2, .live-report-edit, .live-lead-modal, .live-room-popup, .live-ads-order-popup) h2 {
+    color: var(--td-text);
+    font: 600 18px/28px var(--td-font);
+  }
+
+  :where(.notification-dropdown, .account-dropdown, .employee-nav-dropdown, .sales-customer-search-results) {
+    border-color: var(--td-border);
+    border-radius: var(--td-control-radius);
+    background: var(--td-surface);
+    box-shadow: var(--td-elevation-popover);
+  }
+
+  :where(.admin-title, .shared-order-head, .live-report-card-head, .sales-profile-card-head) {
+    gap: var(--td-spacing-inline);
+  }
+
+  .main > header > div:first-child > p {
+    display: none;
+  }
+
+  /* Navigation keeps its pre-V1 geometry. Design System must not alter menu fit/visibility. */
+}
+
+
+/* V1 hotfix — semantic typography roles, independent of h1/h2 tag choice. */
+@media (min-width: 768px) {
+  .main .td-page-title,
+  .main .list-page-title > .td-page-title {
+    margin-top: 0 !important;
+    color: var(--td-text) !important;
+    font-family: var(--td-font) !important;
+    font-size: var(--td-font-size-title) !important;
+    line-height: var(--td-line-title) !important;
+    font-weight: 700 !important;
+  }
+
+  .main .td-section-title {
+    color: var(--td-text) !important;
+    font-family: var(--td-font) !important;
+    font-size: 18px !important;
+    line-height: 28px !important;
+    font-weight: 600 !important;
+  }
+}
+
+
+/* Shared PC Page Header — departments provide content only. */
+@media (min-width: 768px) {
+  .td-page-shell { color:var(--td-color-text-primary);background:var(--td-color-background-page); }
+  .td-page-header { display:flex;align-items:flex-start;justify-content:space-between;gap:var(--td-spacing-section);min-width:0; }
+  .td-section { margin-top:var(--td-spacing-section); }
+  .td-card { border:1px solid var(--td-surface-border);border-radius:var(--td-radius-container);background:var(--td-surface-base);box-shadow:var(--td-elevation-flat); }
+  .td-toolbar { display:flex;align-items:center;gap:var(--td-spacing-toolbar); }
+  .td-actions { display:flex;align-items:center;gap:var(--td-spacing-inline); }
+  .td-page-header-copy { min-width:0; }
+  .td-page-header .td-page-title { margin:0!important;color:var(--td-text)!important;font:700 var(--td-font-size-title)/var(--td-line-title) var(--td-font)!important; }
+  .td-page-description { margin:var(--td-space-1) 0 0;color:var(--td-text-secondary);font:400 var(--td-font-size-body)/var(--td-line-body) var(--td-font); }
+  .td-page-actions { display:flex;align-items:center;gap:var(--td-spacing-inline);flex:0 0 auto; }
+  .management-directory-toolbar > .td-page-header,.management-filter-title.list-page-title > .td-page-header { flex:1; }
+  .ads-data-panel > .td-page-header { margin-bottom:var(--td-spacing-section); }
+}
+
+
+/* V1 global typography authority — PC only. Visual role is semantic, never inferred from h1/h2/h3. */
+@media (min-width: 768px) {
+  .td-page-title {
+    margin: 0 !important;
+    color: var(--td-text) !important;
+    font-family: var(--td-font) !important;
+    font-size: 24px !important;
+    line-height: 32px !important;
+    font-weight: 700 !important;
+  }
+  .td-section-title {
+    margin: 0;
+    color: var(--td-text);
+    font: 600 18px/28px var(--td-font) !important;
+  }
+  .td-card-title, .td-table-title {
+    margin: 0;
+    color: var(--td-text);
+    font: 600 16px/22px var(--td-font) !important;
+  }
+  .td-secondary, .td-metadata {
+    color: var(--td-text-secondary);
+    font: 400 12px/16px var(--td-font) !important;
+  }
+  /* Contextless screens rely on active navigation; no duplicate permanent page copy. */
+  .td-page-contextless { margin-top: 0; }
+}
+
+
+/* Global PC font authority.
+ * Single source of truth: --td-font.
+ * The extra ID specificity intentionally retires legacy !important font-family declarations
+ * without department/screen/component patches. All application-owned DOM is under #root.
+ */
+@media (min-width: 768px) {
+  html body #root,
+  html body #root *:not(#td-font-authority) {
+    font-family: var(--td-font) !important;
+  }
+}
+
+
+/* Checkpoint 2 — application-wide PC Color System authority.
+ * Shared primitives only: no department, route, screen or popup patches.
+ * Business/data-visualization colors remain semantic exceptions and are not flattened.
+ */
+@media (min-width: 768px) {
+  html body #root {
+    color: var(--td-color-text-primary);
+    background: var(--td-color-background-page);
+  }
+
+  html body #root :where(.main) {
+    color: var(--td-color-text-primary);
+    background-color: var(--td-color-background-page);
+  }
+
+  html body #root .sidebar {
+    height: 54px !important;
+    background: var(--td-color-primary) !important;
+    color: #FFFFFF;
+  }
+
+  html body #root :where(.panel, .card, .global-order-modal, .guide-modal, [role='dialog']) {
+    background-color: var(--td-color-background-surface);
+    border-color: var(--td-color-border-subtle);
+  }
+
+  html body #root :where(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+    color: var(--td-color-text-primary) !important;
+    background-color: var(--td-color-background-surface) !important;
+    border-color: var(--td-color-border-default) !important;
+  }
+
+  html body #root :where(input:not([type='checkbox']):not([type='radio']), textarea, select):focus {
+    border-color: var(--td-color-primary) !important;
+    box-shadow: 0 0 0 2px var(--td-color-primary-focus) !important;
+  }
+
+  html body #root :where(input, textarea)::placeholder {
+    color: var(--td-color-text-disabled) !important;
+  }
+
+  html body #root :where(button.primary, .primary, .topbar-quick-action) {
+    color: var(--td-color-background-surface) !important;
+    background-color: var(--td-color-primary) !important;
+    border-color: var(--td-color-primary) !important;
+  }
+
+  html body #root :where(button.primary, .primary, .topbar-quick-action):hover:not(:disabled) {
+    background-color: var(--td-color-primary-hover) !important;
+    border-color: var(--td-color-primary-hover) !important;
+  }
+
+  html body #root :where(button.primary, .primary, .topbar-quick-action):active:not(:disabled) {
+    background-color: var(--td-color-primary-active) !important;
+    border-color: var(--td-color-primary-active) !important;
+  }
+
+  html body #root :where(.secondary-action) {
+    color: var(--td-color-text-primary) !important;
+    background-color: var(--td-color-background-surface) !important;
+    border-color: var(--td-color-border-default) !important;
+  }
+
+  html body #root :where(.secondary-action):hover:not(:disabled) {
+    background-color: var(--td-color-background-secondary) !important;
+    border-color: var(--td-color-border-hover) !important;
+  }
+
+  html body #root :where(button, input, textarea, select):disabled {
+    color: var(--td-color-text-muted);
+    border-color: var(--td-color-border-default);
+  }
+
+  html body #root :where(.muted, .td-secondary, .td-metadata, small) {
+    color: var(--td-color-text-muted);
+  }
+
+  html body #root :where(.danger, .status-error, .error) {
+    border-color: var(--td-danger);
+  }
+
+  html body #root :where(.status-success, .success) {
+    border-color: var(--td-success);
+  }
+
+  html body #root :where(.status-warning, .warning) {
+    border-color: var(--td-warning);
+  }
+
+  html body #root :where(.status-info, .info) {
+    border-color: var(--td-info);
+  }
+
+  html body #root :where(table) {
+    color: var(--td-color-text-primary);
+    background-color: var(--td-color-background-surface);
+  }
+
+  html body #root :where(table) th {
+    border-color: var(--td-color-border-subtle);
+  }
+
+  html body #root :where(table) td {
+    border-color: var(--td-color-border-subtle);
+  }
+
+  html body #root :where(a) {
+    color: var(--td-color-primary);
+  }
+
+  html body #root :focus-visible {
+    outline-color: color-mix(in srgb, var(--td-color-primary) 35%, transparent);
+  }
+}
+
+
+/* Checkpoint 3 — PC shared spacing/radius/surface patterns.
+ * No business layout dimensions are changed here.
+ */
+@media (min-width: 768px) {
+  html body #root {
+    background: var(--td-surface-page);
+  }
+
+  html body #root :where(.main) {
+    background: var(--td-surface-page);
+  }
+
+  html body #root :where(.panel, .card) {
+    border-color: var(--td-surface-border);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  html body #root :where(.kpi-card, [class*='-kpi-card'], [class*='-summary-card']) {
+    border-color: var(--td-surface-border);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  html body #root :where([role='dialog']) {
+    border-radius: var(--td-radius-modal);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-modal);
+  }
+
+  html body #root :where([role='menu'], [role='listbox']) {
+    border-color: var(--td-surface-border-strong);
+    border-radius: var(--td-control-radius);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-popover);
+  }
+
+  .td-page-header {
+    gap: var(--td-spacing-section);
+  }
+
+  .td-page-actions {
+    gap: var(--td-spacing-inline);
+  }
+}
+
+
+/* Checkpoint 4 — Global PC Control System.
+ * Application controls consume semantic tokens; no department/screen/popup selectors.
+ * Compact/business-specialized controls remain inventoried until they can migrate safely.
+ */
+@media (min-width: 768px) {
+  html body #root :where(
+    button.primary,
+    button.secondary-action,
+    button.danger,
+    button.soft-primary,
+    button.ghost-action,
+    button.dropdown-action,
+    button.user-action,
+    .topbar-quick-action
+  ) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--td-control-height);
+    min-height: var(--td-control-height);
+    padding: 5px var(--td-control-padding-x);
+    border-width: var(--td-control-border-width);
+    border-style: solid;
+    border-radius: var(--td-control-radius);
+    font-size: var(--td-control-font-size);
+    line-height: var(--td-control-line-height);
+    font-family: var(--td-font);
+    font-weight: var(--td-control-action-weight);
+    gap: var(--td-control-icon-gap);
+    white-space: nowrap;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea
+  ) {
+    box-sizing: border-box;
+    height: var(--td-control-height);
+    min-height: var(--td-control-height);
+    padding: 5px var(--td-control-padding-x);
+    border-width: var(--td-control-border-width);
+    border-style: solid;
+    border-radius: var(--td-control-radius);
+    font-size: var(--td-control-font-size);
+    line-height: var(--td-control-line-height);
+    font-family: var(--td-font);
+    font-weight: var(--td-control-font-weight);
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea,
+    button.primary,
+    button.secondary-action,
+    button.danger,
+    .topbar-quick-action
+  ):focus-visible {
+    outline: 0;
+    border-color: var(--td-color-primary) !important;
+    box-shadow: var(--td-control-focus-ring) !important;
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea
+  )[readonly] {
+    background-color: var(--td-color-background-secondary) !important;
+    color: var(--td-color-text-secondary) !important;
+    cursor: default;
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea,
+    button
+  ):disabled {
+    color: var(--td-color-text-muted);
+    cursor: not-allowed;
+    opacity: var(--td-control-disabled-opacity);
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea
+  ):hover:not(:disabled):not([readonly]) {
+    border-color: var(--td-color-border-hover) !important;
+  }
+
+  html body #root :where(
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea
+  ):invalid:not(:placeholder-shown) {
+    border-color: var(--td-danger);
+  }
+
+  html body #root :where(button.secondary-action):active:not(:disabled) {
+    background-color: var(--td-color-background-secondary) !important;
+    border-color: var(--td-color-border-hover) !important;
+  }
+
+  html body #root :where(button.danger):hover:not(:disabled),
+  html body #root :where(button.danger):active:not(:disabled) {
+    border-color: var(--td-danger);
+    background-color: var(--td-danger);
+  }
+
+  html body #root :where(button.soft-primary) { color:var(--td-color-primary);border-color:transparent;background:var(--td-button-soft-bg); }
+  html body #root :where(button.soft-primary):hover:not(:disabled) { background:var(--td-button-soft-hover); }
+  html body #root :where(button.soft-primary):active:not(:disabled) { background:var(--td-color-selected); }
+  html body #root :where(button.ghost-action,button.dropdown-action,button.user-action) { color:var(--td-color-text-secondary);border-color:transparent;background:transparent; }
+  html body #root :where(button.ghost-action,button.dropdown-action,button.user-action):hover:not(:disabled) { color:var(--td-color-text-primary);background:var(--td-button-ghost-hover); }
+  html body #root :where(button.icon-button, button.topbar-icon) { box-sizing:border-box;width:var(--td-control-height);height:var(--td-control-height);min-width:var(--td-control-height);min-height:var(--td-control-height);padding:0;display:inline-grid;place-items:center;border:1px solid var(--td-color-border-default);border-radius:var(--td-control-radius);color:var(--td-color-primary);background:var(--td-color-background-surface); }
+  html body #root :where(button.icon-button, button.topbar-icon):hover:not(:disabled) { color:var(--td-color-primary);border-color:var(--td-color-border-hover);background:var(--td-color-primary-soft); }
+  html body #root :where(button.icon-button, button.topbar-icon):focus-visible { outline:0;border-color:var(--td-color-primary);box-shadow:var(--td-control-focus-ring); }
+
+  /* Shared Taskbar action composition. Business screens choose action visibility/behavior only. */
+  html body #root .sidebar > .rolebox.locked-role { box-sizing:border-box!important;flex:0 0 128px!important;height:32px!important;min-height:32px!important;padding:5px 12px!important;display:flex!important;align-items:center!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:10px!important;background:rgba(0,88,190,.28)!important;color:#fff!important;box-shadow:none!important; }
+  html body #root .sidebar > .rolebox.locked-role > b { margin:0!important;color:#fff!important;font:600 14px/20px var(--td-font)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+  html body #root .topbar-tools { display:flex!important;align-items:center!important;gap:6px!important; }
+  html body #root .topbar-tools > .topbar-quick-action {
+    box-sizing: border-box !important;
+    height: var(--td-control-height) !important;
+    min-height: var(--td-control-height) !important;
+    padding: 5px var(--td-control-padding-x) !important;
+    border: var(--td-control-border-width) solid var(--td-color-primary) !important;
+    border-radius: var(--td-control-radius) !important;
+    background: var(--td-color-primary) !important;
+    color: var(--td-color-background-surface) !important;
+    font: var(--td-control-action-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--td-control-icon-gap) !important;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  html body #root .topbar-tools > .topbar-quick-action:hover:not(:disabled) { background:var(--td-color-primary-hover)!important;border-color:var(--td-color-primary-hover)!important; }
+  html body #root .topbar-tools > .topbar-quick-action:active:not(:disabled) { background:var(--td-color-primary-active)!important;border-color:var(--td-color-primary-active)!important; }
+  html body #root .topbar-tools > .topbar-quick-action.soft-primary { color:var(--td-color-primary)!important;background:var(--td-color-primary-soft)!important;border-color:transparent!important; }
+  html body #root .topbar-tools > .topbar-quick-action.soft-primary:hover:not(:disabled) { background:var(--td-color-primary-soft-hover)!important;border-color:transparent!important; }
+  html body #root .topbar-tools > .topbar-quick-action.soft-primary:active:not(:disabled) { background:var(--td-color-selected)!important;border-color:transparent!important; }
+  html body #root .topbar-tools .topbar-icon { box-sizing:border-box!important;width:var(--td-control-height)!important;height:var(--td-control-height)!important;min-width:var(--td-control-height)!important;min-height:var(--td-control-height)!important;padding:0!important;display:inline-grid!important;place-items:center!important;border:1px solid var(--td-color-border-default)!important;border-radius:var(--td-control-radius)!important;background:var(--td-color-background-surface)!important;color:var(--td-color-primary)!important;box-shadow:none!important; }
+  html body #root .topbar-tools .account-trigger { border-radius:var(--td-control-radius)!important; }
+  html body #root .topbar-tools .account-trigger > svg { border-radius:var(--td-radius-pill); }
+  html body #root .topbar-tools :where(.topbar-icon svg,.topbar-quick-action svg) { width:var(--td-icon-size)!important;height:var(--td-icon-size)!important; }
+
+  html body #root :where(button svg, .primary svg, .secondary-action svg, .danger svg, .soft-primary svg, .ghost-action svg, .icon-button svg, .dropdown-action svg, .user-action svg) {
+    width: var(--td-icon-size);
+    height: var(--td-icon-size);
+    flex: 0 0 var(--td-icon-size);
+  }
+}
+
+
+/* Shared Login size consumers. These are size variants of the existing control/button system, not a second system. */
+@media (min-width: 768px) {
+  html body #root .control-large {
+    box-sizing: border-box !important;
+    height: var(--td-control-large-height) !important;
+    min-height: var(--td-control-large-height) !important;
+    padding: var(--td-control-large-padding-y) var(--td-control-padding-x) !important;
+    border: var(--td-control-border-width) solid var(--td-color-border-default) !important;
+    border-radius: var(--td-control-radius) !important;
+    background: var(--td-color-background-surface) !important;
+    font: var(--td-control-font-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font) !important;
+  }
+
+  html body #root button.button-xl {
+    box-sizing: border-box !important;
+    height: var(--td-button-xl-height) !important;
+    min-height: var(--td-button-xl-height) !important;
+    padding: var(--td-button-xl-padding-y) var(--td-button-xl-padding-x) !important;
+    border-radius: var(--td-control-radius) !important;
+    font: var(--td-control-action-weight) var(--td-button-xl-font-size)/var(--td-button-xl-line-height) var(--td-font) !important;
+  }
+}
+
+/* Checkpoint 5 — Global PC Navigation / Tabs / Filter System.
+ * Visual contracts only. Menu/tab/filter content, order, route, visibility and geometry stay owned by business UI.
+ */
+@media (min-width: 768px) {
+  /* Main PC navigation visual authority. Content/order/routes/permissions remain business-owned. */
+  html body #root .sidebar nav button {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 54px;
+    padding: var(--td-nav-padding-y) var(--td-nav-padding-x);
+    border-radius: var(--td-nav-radius);
+    color: var(--td-nav-text);
+    font: var(--td-nav-font-weight) var(--td-nav-font-size)/var(--td-nav-line-height) var(--td-font) !important;
+    gap: var(--td-spacing-icon-text);
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+
+  html body #root .sidebar nav button:hover:not(:disabled) {
+    color: #fff;
+    background: var(--td-nav-hover-bg);
+  }
+
+  html body #root .sidebar nav button.active {
+    color: var(--td-nav-active);
+    background: var(--td-nav-active-bg);
+  }
+
+  html body #root .sidebar nav button svg {
+    width: var(--td-nav-icon-size);
+    height: var(--td-nav-icon-size);
+    flex: 0 0 var(--td-nav-icon-size);
+  }
+
+  html body #root .sidebar nav button:focus-visible {
+    outline: 0;
+    box-shadow: var(--td-nav-focus-ring);
+  }
+
+  /* Employee popover is a surface, not a main-navigation button group. */
+  html body #root .sidebar nav .employee-nav-dropdown button {
+    min-height: 0;
+    padding: 10px 12px;
+    border-radius: var(--td-control-radius);
+    background: transparent;
+    color: var(--td-color-text-secondary);
+    font: 500 13px/20px var(--td-font) !important;
+    justify-content: flex-start;
+  }
+
+  html body #root .sidebar nav .employee-nav-dropdown button:hover:not(:disabled),
+  html body #root .sidebar nav .employee-nav-dropdown button.active {
+    background: var(--td-color-primary-soft);
+    color: var(--td-color-primary);
+  }
+
+  /* Shared tab primitive. Existing tab containers opt into one visual contract through semantic tab-like class naming. */
+  html body #root :where(
+    .sales-profile-tabs,
+    .live-data-tabs,
+    .live-quick-tabs,
+    .system-customer-subtabs,
+    .manager-reconcile-tabs,
+    .employee-performance-department-tabs
+  ) button {
+    box-sizing: border-box;
+    padding: var(--td-tab-padding-y) var(--td-tab-padding-x);
+    color: var(--td-color-text-secondary);
+    font-size: var(--td-tab-font-size);
+    line-height: var(--td-tab-line-height);
+    font-weight: var(--td-tab-font-weight);
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom: var(--td-tab-underline) solid transparent;
+    border-radius: 0;
+  }
+
+  html body #root :where(
+    .sales-profile-tabs,
+    .live-data-tabs,
+    .live-quick-tabs,
+    .system-customer-subtabs,
+    .manager-reconcile-tabs,
+    .employee-performance-department-tabs
+  ) button:hover:not(:disabled) {
+    color: var(--td-color-text-primary);
+    background-color: var(--td-color-background-hover);
+  }
+
+  html body #root :where(
+    .sales-profile-tabs,
+    .live-data-tabs,
+    .live-quick-tabs,
+    .system-customer-subtabs,
+    .manager-reconcile-tabs,
+    .employee-performance-department-tabs
+  ) button.active {
+    color: var(--td-tab-active);
+    background-color: transparent;
+    border-color: transparent;
+    border-bottom-color: var(--td-tab-active);
+  }
+
+  html body #root :where(
+    .sales-profile-tabs,
+    .live-data-tabs,
+    .live-quick-tabs,
+    .system-customer-subtabs,
+    .manager-reconcile-tabs,
+    .employee-performance-department-tabs
+  ) button:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--td-color-primary-focus);
+  }
+
+  /* Shared filter surfaces: preserve each screen's existing grid/flex direction and item order. */
+  html body #root :where(
+    .management-filter-sidebar,
+    .department-customer-filters,
+    .desktop-reference-time-filter,
+    .live-report-filters,
+    .live-session-filter,
+    .live-data-list-filter
+  ) {
+    border-color: var(--td-filter-border);
+    border-radius: var(--td-radius-container);
+    background-color: var(--td-filter-surface);
+  }
+
+  html body #root :where(
+    .management-filter-sidebar,
+    .department-customer-filters,
+    .desktop-reference-time-filter,
+    .live-report-filters,
+    .live-session-filter,
+    .live-data-list-filter
+  ) label {
+    color: var(--td-color-text-secondary);
+  }
+
+  html body #root :where(
+    .management-filter-sidebar,
+    .department-customer-filters,
+    .desktop-reference-time-filter,
+    .live-report-filters,
+    .live-session-filter,
+    .live-data-list-filter
+  ) :where(input, select, textarea) {
+    font-size: var(--td-control-font-size);
+    line-height: var(--td-control-line-height);
+    font-weight: var(--td-control-font-weight);
+    border-color: var(--td-color-border-default) !important;
+    border-radius: var(--td-control-radius);
+    background-color: var(--td-color-background-surface) !important;
+  }
+
+  /* Future shared primitives: new features consume these classes rather than creating local visual systems. */
+  .td-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    border-bottom: 1px solid var(--td-color-border-subtle);
+  }
+
+  .td-tabs > button {
+    padding: var(--td-tab-padding-y) var(--td-tab-padding-x);
+    border: 0;
+    border-bottom: var(--td-tab-underline) solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--td-color-text-secondary);
+    font: var(--td-tab-font-weight) var(--td-tab-font-size)/var(--td-tab-line-height) var(--td-font);
+  }
+
+  .td-tabs > button:hover:not(:disabled) {
+    color: var(--td-color-text-primary);
+    background: var(--td-color-background-hover);
+  }
+
+  .td-tabs > button.active {
+    color: var(--td-tab-active);
+    border-bottom-color: var(--td-tab-active);
+  }
+
+  .td-filter-surface {
+    gap: var(--td-filter-gap);
+    border-color: var(--td-filter-border);
+    background: var(--td-filter-surface);
+  }
+
+  .td-filter-group {
+    gap: var(--td-filter-control-gap);
+  }
+
+  .td-filter-field {
+    gap: var(--td-filter-label-gap);
+  }
+}
+
+
+/* Checkpoint 6 — Global PC DataTable + Pagination System.
+ * Shared visual authority only. Column schema/order/width, query, sorting, selection and paging behavior remain untouched.
+ */
+@media (min-width: 768px) {
+  /* Generic application-owned tables inherit typography/surface/border without changing business geometry. */
+  html body #root table {
+    color: var(--td-color-text-primary);
+    background: var(--td-table-surface);
+    font-size: var(--td-table-font-size);
+    line-height: var(--td-table-line-height);
+  }
+
+  html body #root table th {
+    border-color: var(--td-table-border);
+    background-color: var(--td-table-header-surface);
+  }
+
+  html body #root :where(.td-data-table, .table-wrap table, .reconcile-table) th,
+  html body #root :where(.td-data-table, .table-wrap table, .reconcile-table) td {
+    padding: var(--td-table-cell-padding-y) var(--td-table-cell-padding-x);
+    font-size: var(--td-table-font-size);
+    line-height: var(--td-table-line-height);
+  }
+
+  html body #root :where(.td-data-table, .table-wrap table, .reconcile-table) th {
+    font-weight: 600;
+  }
+
+  html body #root table td {
+    border-color: var(--td-table-border);
+    background-color: var(--td-table-surface);
+  }
+
+  html body #root table tbody tr:hover > td {
+    background-color: var(--td-table-hover-surface);
+  }
+
+  html body #root table tbody tr[aria-selected='true'] > td,
+  html body #root table tbody tr.is-selected > td {
+    background-color: var(--td-table-selected-surface);
+  }
+
+  html body #root table tbody tr[aria-disabled='true'] {
+    opacity: var(--td-table-disabled-opacity);
+  }
+
+  html body #root table :where(th[aria-sort], th.sortable) {
+    cursor: pointer;
+  }
+
+  /* Shared semantic primitive for new/migrated tables. */
+  .td-data-table-container {
+    overflow: auto;
+    border: 1px solid var(--td-table-border);
+    border-radius: var(--td-table-radius);
+    background: var(--td-table-surface);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  .td-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--td-color-text-primary);
+    background: var(--td-table-surface);
+    font: 400 var(--td-table-font-size)/var(--td-table-line-height) var(--td-font);
+  }
+
+  .td-data-table th,
+  .td-data-table td {
+    box-sizing: border-box;
+    padding: var(--td-table-cell-padding-y) var(--td-table-cell-padding-x);
+    border-color: var(--td-table-border);
+  }
+
+  .td-data-table th {
+    background: var(--td-table-header-surface);
+    font-weight: 600;
+  }
+
+  .td-data-table--compact th,
+  .td-data-table--compact td {
+    padding: var(--td-table-compact-padding-y) var(--td-table-compact-padding-x);
+  }
+
+  .td-data-table tbody tr:hover > td {
+    background: var(--td-table-hover-surface);
+  }
+
+  .td-data-table tbody tr[aria-selected='true'] > td,
+  .td-data-table tbody tr.is-selected > td {
+    background: var(--td-table-selected-surface);
+  }
+
+  .td-data-table :where(.td-table-secondary, small) {
+    color: var(--td-color-text-muted);
+  }
+
+  .td-data-table :where(.td-table-actions) {
+    white-space: nowrap;
+  }
+
+  .td-data-table-empty,
+  .td-data-table-loading {
+    padding: var(--td-spacing-section);
+    color: var(--td-color-text-muted);
+    text-align: center;
+  }
+
+  /* Existing shared wrappers consume the container visual authority without forcing density/column geometry. */
+  html body #root :where(
+    .reconcile-table-wrap,
+    .table-wrap,
+    .live-report-table,
+    .live-session-table-wrap,
+    .live-data-list-table,
+    .management-directory-table-wrap
+  ) {
+    border-color: var(--td-table-border);
+    border-radius: var(--td-table-radius);
+    background: var(--td-table-surface);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  /* Shared pagination visual authority. Keep existing DOM, page logic, dimensions and alignment intact. */
+  html body #root :where(
+    .table-pagination,
+    .live-pagination,
+    .live-report-pager,
+    .work-order-pagination,
+    .manager-compliance-pagination,
+    .live-data-list-pagination,
+    .employee-performance-pagination
+  ) {
+    color: var(--td-color-text-secondary);
+    font: var(--td-pagination-font-weight) var(--td-pagination-font-size)/var(--td-pagination-line-height) var(--td-font);
+  }
+
+  html body #root :where(
+    .table-pagination,
+    .live-pagination,
+    .live-report-pager,
+    .work-order-pagination,
+    .manager-compliance-pagination,
+    .live-data-list-pagination,
+    .employee-performance-pagination
+  ) :where(button, input, select) {
+    border-color: var(--td-color-border-default);
+    border-radius: var(--td-control-radius);
+    background-color: var(--td-color-background-surface);
+  }
+
+  html body #root :where(
+    .table-pagination,
+    .live-pagination,
+    .live-report-pager,
+    .work-order-pagination,
+    .manager-compliance-pagination,
+    .live-data-list-pagination,
+    .employee-performance-pagination
+  ) button:hover:not(:disabled) {
+    color: var(--td-color-primary);
+    border-color: var(--td-color-border-hover);
+    background-color: var(--td-color-background-hover);
+  }
+
+  html body #root :where(
+    .table-pagination,
+    .live-pagination,
+    .live-report-pager,
+    .work-order-pagination,
+    .manager-compliance-pagination,
+    .live-data-list-pagination,
+    .employee-performance-pagination
+  ) :where(button.active, [aria-current='page']) {
+    color: var(--td-color-background-surface);
+    border-color: var(--td-color-primary);
+    background-color: var(--td-color-primary);
+  }
+
+  html body #root :where(
+    .table-pagination,
+    .live-pagination,
+    .live-report-pager,
+    .work-order-pagination,
+    .manager-compliance-pagination,
+    .live-data-list-pagination,
+    .employee-performance-pagination
+  ) :where(button, input, select):disabled {
+    opacity: var(--td-control-disabled-opacity);
+  }
+
+  /* New pagination primitive: exact reference spacing is opt-in until legacy geometry is safely migrated. */
+  .td-pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--td-pagination-group-gap);
+    margin-top: var(--td-pagination-section-gap);
+    color: var(--td-color-text-secondary);
+    font: var(--td-pagination-font-weight) var(--td-pagination-font-size)/var(--td-pagination-line-height) var(--td-font);
+  }
+
+  .td-pagination-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--td-pagination-control-gap);
+  }
+
+  .td-pagination input[data-page-input] {
+    width: var(--td-pagination-page-input-width);
+  }
+
+  .td-pagination :where(button.active, [aria-current='page']) {
+    color: var(--td-color-background-surface);
+    border-color: var(--td-color-primary);
+    background: var(--td-color-primary);
+  }
+}
+
+
+/* Checkpoint 7 — Global PC Overlay + Modal System.
+ * Visual shell only. Existing width/height/z-index/behavior remains untouched unless a shared primitive opts in.
+ */
+@media (min-width: 768px) {
+  /* Broad application-owned backdrop contract; does not alter positioning, event handling or layer order. */
+  html body #root :where(.modal-backdrop, [class$='-backdrop']) {
+    background-color: var(--td-overlay-backdrop);
+  }
+
+  /* Existing modal/dialog shells receive safe visual authority without geometry changes. */
+  html body #root :where([role='dialog'], [aria-modal='true'], [class$='-modal'], [class*='-modal ']) {
+    color: var(--td-color-text-primary);
+    background-color: var(--td-overlay-surface);
+    border-color: var(--td-overlay-border);
+    border-radius: var(--td-overlay-radius);
+    box-shadow: var(--td-overlay-elevation);
+  }
+
+  html body #root :where([role='dialog'], [aria-modal='true'], [class$='-modal'], [class*='-modal ']) :where(.modal-header, header) {
+    padding-block: var(--td-overlay-padding-header-y);
+    padding-inline: var(--td-overlay-padding-header-x);
+  }
+
+  html body #root :where([role='dialog'], [aria-modal='true'], [class$='-modal'], [class*='-modal ']) :where(.td-modal-title, .modal-title) {
+    font: var(--td-overlay-title-weight) var(--td-overlay-title-size)/var(--td-overlay-title-line) var(--td-font) !important;
+  }
+
+  html body #root :where([role='dialog'], [aria-modal='true'], [class$='-modal'], [class*='-modal ']) :where(h1, h2).td-modal-title,
+  .td-modal-title {
+    margin: 0;
+    color: var(--td-color-text-primary);
+    font: var(--td-overlay-title-weight) var(--td-overlay-title-size)/var(--td-overlay-title-line) var(--td-font) !important;
+  }
+
+  /* Shared overlay primitives for all new/migrated application overlays. */
+  .td-overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--td-layer-modal-backdrop);
+    display: grid;
+    place-items: center;
+    background: var(--td-overlay-backdrop);
+  }
+
+  .td-modal {
+    position: relative;
+    z-index: var(--td-layer-modal);
+    width: min(var(--td-modal-width-default), calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    overflow: hidden;
+    border: 1px solid var(--td-overlay-border);
+    border-radius: var(--td-overlay-radius);
+    background: var(--td-overlay-surface);
+    box-shadow: var(--td-overlay-elevation);
+    color: var(--td-color-text-primary);
+  }
+
+  .td-modal--480 { width: min(var(--td-modal-width-sm), calc(100vw - 32px)); }
+  .td-modal--600 { width: min(var(--td-modal-width-default), calc(100vw - 32px)); }
+  .td-modal--680 { width: min(var(--td-modal-width-md), calc(100vw - 32px)); }
+  .td-modal--800 { width: min(var(--td-modal-width-lg), calc(100vw - 32px)); }
+  .td-modal--980 { width: min(var(--td-modal-width-xl), calc(100vw - 32px)); }
+  .td-modal--1200 { width: min(var(--td-modal-width-2xl), calc(100vw - 32px)); }
+
+  .td-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--td-spacing-inline);
+    padding: var(--td-overlay-padding-header-y) var(--td-overlay-padding-header-x);
+    border-bottom: 1px solid var(--td-overlay-border);
+  }
+
+  .td-modal-header .td-modal-title {
+    font: var(--td-overlay-title-weight) var(--td-overlay-title-size)/var(--td-overlay-title-line) var(--td-font) !important;
+  }
+
+  .td-modal-close {
+    flex: 0 0 auto;
+  }
+
+  .td-modal-body {
+    min-height: 0;
+    overflow: auto;
+    padding: var(--td-overlay-padding-body);
+  }
+
+  .td-modal-section + .td-modal-section {
+    margin-top: var(--td-spacing-section);
+    padding-top: var(--td-spacing-section);
+    border-top: 1px solid var(--td-overlay-border);
+  }
+
+  .td-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--td-spacing-inline);
+    padding: var(--td-overlay-padding-footer-y) var(--td-overlay-padding-footer-x);
+    border-top: 1px solid var(--td-overlay-border);
+    background: var(--td-overlay-surface);
+  }
+
+  .td-drawer {
+    position: fixed;
+    z-index: var(--td-layer-modal);
+    background: var(--td-overlay-surface);
+    border-color: var(--td-overlay-border);
+    box-shadow: var(--td-overlay-elevation);
+  }
+
+  /* Popover / dropdown / menu / tooltip family. */
+  html body #root :where(
+    [role='menu'],
+    [role='listbox'],
+    [role='tooltip'],
+    .td-popover,
+    .td-dropdown,
+    .td-tooltip
+  ) {
+    color: var(--td-color-text-primary);
+    background: var(--td-popover-surface);
+    border-color: var(--td-popover-border);
+    border-radius: var(--td-popover-radius);
+    box-shadow: var(--td-popover-elevation);
+  }
+
+  .td-popover,
+  .td-dropdown,
+  [role='menu'],
+  [role='listbox'] {
+    z-index: var(--td-layer-popover);
+  }
+
+  .td-tooltip,
+  [role='tooltip'] {
+    z-index: var(--td-layer-tooltip);
+  }
+
+  html body #root :where([role='menuitem'], [role='option'], .td-overlay-item):hover:not([aria-disabled='true']) {
+    background: var(--td-popover-item-hover);
+  }
+
+  html body #root :where([role='option'][aria-selected='true'], .td-overlay-item.is-selected) {
+    color: var(--td-color-primary);
+    background: var(--td-popover-item-selected);
+  }
+
+  html body #root :where([role='menuitem'][aria-disabled='true'], [role='option'][aria-disabled='true'], .td-overlay-item:disabled) {
+    color: var(--td-color-text-disabled);
+    cursor: not-allowed;
+    opacity: var(--td-control-disabled-opacity);
+  }
+
+  html body #root :where([role='menuitem'], [role='option'], .td-overlay-item):focus-visible {
+    outline: 0;
+    box-shadow: inset var(--td-control-focus-ring);
+  }
+
+  /* Portal contract. Current source has no createPortal usage; future body-level portals opt into this root class. */
+  .td-overlay-portal {
+    font-family: var(--td-font) !important;
+    color: var(--td-color-text-primary);
+  }
+
+  .td-overlay-portal,
+  .td-overlay-portal * {
+    font-family: var(--td-font) !important;
+  }
+}
+
+/* Checkpoint 8 — Global Shared Page Patterns, PC only.
+ * Composition authority only: no business layout, routing or workflow rules.
+ */
+@media (min-width: 768px) {
+  .td-page-shell {
+    color: var(--td-color-text-primary);
+    background: var(--td-surface-page);
+  }
+
+  .td-page-header {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--td-spacing-section);
+  }
+
+  .td-page-header-copy {
+    min-width: 0;
+  }
+
+  .td-page-title {
+    margin: 0 !important;
+    color: var(--td-color-text-primary) !important;
+    font-family: var(--td-font) !important;
+    font-size: var(--td-font-size-title) !important;
+    line-height: var(--td-line-title) !important;
+    font-weight: 700 !important;
+  }
+
+  .td-page-description {
+    margin: var(--td-space-1) 0 0;
+    color: var(--td-color-text-secondary);
+    font: 400 var(--td-font-size-body)/var(--td-line-body) var(--td-font);
+  }
+
+  .td-page-actions,
+  .td-page-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--td-spacing-toolbar);
+  }
+
+  .td-page-actions {
+    flex: 0 0 auto;
+  }
+
+  /* Dashboard/Tổng quan may opt out deliberately; never infer this from navigation or heading tags. */
+  .td-page-header--contextless {
+    display: none;
+  }
+
+  .td-page-section {
+    min-width: 0;
+  }
+
+  .td-section-header,
+  .td-card-header {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--td-spacing-inline);
+  }
+
+  .td-section-title {
+    margin: 0;
+    color: var(--td-color-text-primary);
+    font: 600 18px/28px var(--td-font) !important;
+  }
+
+  .td-card-title,
+  .td-table-title {
+    margin: 0;
+    color: var(--td-color-text-primary);
+    font: 600 16px/22px var(--td-font) !important;
+  }
+
+  .td-card-shell {
+    border: 1px solid var(--td-surface-border);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  .td-card-body {
+    min-width: 0;
+  }
+
+  .td-card-footer {
+    border-top: 1px solid var(--td-surface-border);
+  }
+
+  .td-kpi-card {
+    border-color: var(--td-surface-border);
+    border-radius: var(--td-radius-container);
+    background: var(--td-surface-base);
+    box-shadow: var(--td-elevation-flat);
+  }
+
+  .td-kpi-label {
+    color: var(--td-color-text-secondary);
+    font: 600 var(--td-font-size-meta)/var(--td-line-meta) var(--td-font);
+  }
+
+  .td-kpi-value {
+    color: var(--td-color-text-primary);
+    font-family: var(--td-font);
+    font-weight: 700;
+  }
+
+  .td-kpi-meta {
+    color: var(--td-color-text-muted);
+    font: 400 var(--td-font-size-meta)/var(--td-line-meta) var(--td-font);
+  }
+
+  /* Data/Form composition hooks consume existing primitives without reordering business blocks. */
+  .td-data-page,
+  .td-form-page,
+  .td-data-page-content,
+  .td-form-page-sections {
+    min-width: 0;
+  }
+
+  .td-data-page-toolbar,
+  .td-form-page-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--td-spacing-toolbar);
+  }
+}
+
+
+/* Phase 9B.2 — shared semantic text roles (PC only). */
+@media (min-width: 768px) {
+  .td-helper { font: 400 var(--td-font-size-meta)/var(--td-line-meta) var(--td-font); }
+  .td-empty-title { font: 600 16px/22px var(--td-font); color: var(--td-color-text-primary); }
+  .td-empty-description { font: 400 var(--td-font-size-body)/var(--td-line-body) var(--td-font); color: var(--td-color-text-muted); }
+}
+
+/* Phase 9B.2 — shared date/calendar typography roles (PC only). */
+@media (min-width: 768px) {
+  .td-control-text { font: var(--td-control-font-weight) var(--td-control-font-size)/var(--td-control-line-height) var(--td-font); }
+  .td-field-label { font: 600 12px/16px var(--td-font); }
+  .td-calendar-heading { font: 600 13px/18px var(--td-font); }
+  .td-calendar-weekday { font: 500 11px/14px var(--td-font); }
+}
+
+/* Phase 9B.2 — shared detail-title typography role (PC only). */
+@media (min-width: 768px) {
+  .td-detail-title { margin: 0; color: var(--td-color-text-primary); font: 700 20px/28px var(--td-font); }
+}
+
+/* Phase 9B.3 — shared fact/value typography semantics (PC only). */
+@media (min-width: 768px) {
+  .td-fact-list { font: 400 12px/18px var(--td-font); }
+  .td-fact-list > div > span { color: var(--td-color-text-secondary); }
+  .td-fact-list > div > b { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--td-color-text-primary); }
+}
+
+/* Phase 9B.3 — generic business emphasis for primary contextual values (PC only). */
+@media (min-width: 768px) {
+  .td-business-value { font: 700 18px/24px var(--td-font); color: var(--td-color-text-primary); }
+}
+
+/* Global PC Shared Date Range Filter — single visual/interaction authority. */
+@media (min-width: 768px) {
+  .date-filter-mobile-legacy{display:none!important}
+  .shared-date-range{position:relative;width:100%;min-width:0;font-family:var(--td-font)}
+  .department-customer-filters,.live-data-list-filter{z-index:5}.sidebar{z-index:100!important}
+  .shared-date-modes{display:grid;gap:8px}.shared-date-mode{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:8px}.shared-date-radio{box-sizing:border-box;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;padding:0!important;border:0!important;background:transparent!important}.shared-date-radio i{display:block;box-sizing:border-box;width:16px;height:16px;border:1px solid var(--td-color-border-strong);border-radius:50%;background:var(--td-color-background-surface)}.shared-date-mode.active .shared-date-radio i{border:5px solid var(--td-color-primary)}.shared-date-mode-control{box-sizing:border-box;width:100%;height:32px!important;min-height:32px!important;display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:6px;padding:5px 10px!important;border:1px solid var(--td-color-border-default)!important;border-radius:10px!important;background:var(--td-color-background-surface)!important;color:var(--td-color-text-primary)!important;font:400 14px/20px var(--td-font)!important;text-align:left}.shared-date-mode-control span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shared-date-mode-control b{font-size:12px;text-align:center}.shared-date-mode-control>svg{width:16px;height:16px;color:var(--td-color-text-secondary)}.shared-date-custom-control svg{color:var(--td-color-text-secondary)}.shared-date-mode.active .shared-date-mode-control{border-color:var(--td-color-primary)!important}.shared-date-preset-menu{position:absolute;z-index:var(--td-layer-popover);top:40px;left:24px;width:min(620px,calc(100vw - 48px));display:grid;grid-template-columns:repeat(5,minmax(104px,1fr));gap:14px;padding:16px;border:1px solid var(--td-color-border-default);border-radius:14px;background:var(--td-color-background-surface);box-shadow:var(--td-elevation-popover)}.shared-date-preset-menu>div{display:grid;align-content:start;gap:8px}.shared-date-preset-menu>div>b{font:600 14px/20px var(--td-font);color:var(--td-color-text-primary)}.shared-date-preset-menu button{height:32px!important;min-height:32px!important;padding:5px 12px!important;border:1px solid var(--td-color-border-default);border-radius:999px;background:var(--td-color-background-surface);color:var(--td-color-text-secondary);font:400 14px/20px var(--td-font)!important;text-align:left;white-space:nowrap}.shared-date-preset-menu button:hover,.shared-date-preset-menu button:focus-visible{border-color:var(--td-color-primary);background:var(--td-color-primary-soft);color:var(--td-color-primary);box-shadow:none}.shared-date-preset-menu>.shared-date-all{grid-column:1/-1;width:max-content;border:0;background:transparent;color:var(--td-color-primary);font-weight:600!important;padding-left:0!important}
+  html body #root .department-customer-filters,html body #root .department-customer-filters :where(label,input,select,button,span,b,.shared-date-range){font-size:14px!important;line-height:20px!important;font-family:var(--td-font)!important}
+  html body #root .department-customer-filters :where(input::placeholder){font-size:14px!important;font-family:var(--td-font)!important}
+  html body #root .department-customer-filters :where(input,select){box-sizing:border-box;height:32px!important;min-height:32px!important;padding-top:5px!important;padding-bottom:5px!important}
+  .shared-date-popover{position:absolute;z-index:var(--td-layer-popover);top:calc(100% + 8px);bottom:auto;right:0;left:auto;width:min(584px,calc(100vw - 284px));transform:translateX(100%);max-height:none;overflow:visible;box-sizing:border-box;padding:16px 20px;border:1px solid var(--td-color-border-default);border-radius:14px;background:var(--td-color-background-surface);box-shadow:var(--td-elevation-popover);color:var(--td-color-text-primary)}
+  .shared-date-popover-summary{display:flex;align-items:center;gap:8px;height:24px;margin-bottom:8px;color:var(--td-color-text-muted);font:400 13px/20px var(--td-font)}.shared-date-popover-summary b{color:var(--td-color-text-primary);font-weight:600}
+  .shared-date-calendars{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:6px;border-top:1px solid var(--td-color-border-subtle)}
+  .shared-date-calendar-month{min-width:0;padding-top:6px}.shared-date-calendar-month>header{display:grid;grid-template-columns:28px 1fr 28px;align-items:center;margin-bottom:4px}.shared-date-calendar-month>header b{text-align:center;color:var(--td-color-primary);font:600 14px/20px var(--td-font)}.shared-date-calendar-month>header button{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border:0;background:transparent;color:var(--td-color-text-secondary)}
+  .shared-date-calendar-weekdays,.shared-date-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.shared-date-calendar-weekdays span{display:grid;height:20px;place-items:center;color:var(--td-color-text-muted);font:500 11px/14px var(--td-font)}.shared-date-calendar-grid button,.shared-date-calendar-grid .blank{display:grid;height:32px!important;min-height:32px!important;padding:0!important;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--td-color-text-primary);font:400 12px/18px var(--td-font)!important}.shared-date-calendar-grid button:hover{background:var(--td-color-primary-soft)}.shared-date-calendar-grid button.in-range{border-radius:0;background:var(--td-color-primary-soft);color:var(--td-color-primary)}.shared-date-calendar-grid button.range-start,.shared-date-calendar-grid button.range-end{border-radius:8px;background:var(--td-color-primary);color:var(--td-color-background-surface)}
+  .shared-date-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--td-color-border-subtle)}.shared-date-actions{display:flex;gap:8px;margin-left:auto}.shared-date-actions button{height:32px!important;min-height:32px!important;padding:5px 12px!important;border-radius:10px;font:600 14px/20px var(--td-font)!important}
+  .live-data-list-filter.department-customer-filters{box-sizing:border-box;width:240px;padding:12px;overflow:visible;font:400 14px/20px var(--td-font);color:var(--td-color-text-primary)}
+  .live-data-list-filter.department-customer-filters .management-filter-title{margin-bottom:10px}.live-data-list-filter.department-customer-filters .management-filter-title b{font:600 18px/24px var(--td-font)}
+  .live-data-list-filter.department-customer-filters label{display:grid;gap:5px;margin:0 0 9px;font:400 14px/20px var(--td-font)}
+  .live-data-list-filter.department-customer-filters :where(input,select){box-sizing:border-box;width:100%;height:32px!important;min-height:32px!important;padding:5px 12px;border:1px solid var(--td-color-border-default);border-radius:10px;background:var(--td-color-background-surface);font:400 14px/20px var(--td-font)}
+  .page-customer-filter-card .sales-customer-date-filter{font:400 14px/20px var(--td-font)}
+  .ads-data-panel .department-customer-layout{align-items:start}.ads-data-panel .ads-data-mobile-filters{align-self:start;margin-top:0!important}
+}
