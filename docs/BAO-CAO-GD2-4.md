@@ -73,3 +73,9 @@ Sau khi áp dụng sẽ đo lại bằng cùng kịch bản để so sánh trư�
 1. Trực Page không xóa được Data trong 60 phút (khóa ngoại `private.lead_data_events`). Sửa: hàm `delete_my_page_lead` lưu snapshot và xóa sự kiện tương ứng như `delete_customer_profile_admin`.
 2. Frontend đọc bảng `page_leads` không tồn tại (màn hình lọc ngày dùng mặc định 365 ngày).
 3. Nhập Data với ngày tương lai không bị chặn ở DB.
+
+## 6. Đính chính số đo Egress (đối chiếu số liệu thật Quảng Ninh, 16/09–23/12/2026)
+
+Ước tính ở mục 3 **quá cao**. Kịch bản giả giao 1.000 khách đang chăm sóc cho mỗi Sales; thực tế QN (5.926 khách) chỉ có 1 Sales giữ ~200 khách, Sales khác ~11 khách vì khách xử lý xong không còn trong danh sách.
+Số lượt gọi thật (pg_stat_statements, 98 ngày): `get_my_sales_leads` 25.044 lượt (~256/ngày cho cả hệ thống, không phải 2.880), `get_my_workspace_notifications` 175.166 lượt (~1.800/ngày).
+Ước lượng lại: danh sách Sales ≈ 0,5 GB / 3 tháng. Không cần tối ưu gấp; chỉ đáng theo dõi thông báo (gọi nhiều nhất) và danh sách Trực Page (tải cả ~4.800 dòng mỗi lần mở).
